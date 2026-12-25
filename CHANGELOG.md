@@ -3,6 +3,8 @@
 All notable changes to this project will be documented in this file.
 
 ## [0.0.7] - in development now
+- graph: fixed empty or partial charts for historical explict periods when SPEED_LOAD is enabled
+- graph: fixed chart rendering notices on full data scan when SPEED_LOAD is disabled
 - alter.ini: new options SFLOW_COLLECTOR_PATH and SFLOW_PORT 
 - sFlow collector implemented.
 - installer: FreeBSD 15.1 tested and now works, thanks to Kurt Jaeger <pi@freebsd.org>

@@ -155,8 +155,16 @@ class OphanimGraph {
 
         if (file_exists($source)) {
             if ($ubillingConfig->getAlterParam('SPEED_LOAD')) {
-                $depthLimit = (($tsTo - $tsFrom) / 300) + 200;
+                $depthEndTs = $tsTo;
+                $nowTs = time();
+                if ($nowTs > $depthEndTs) {
+                    $depthEndTs = $nowTs;
+                }
+                $depthLimit = (($depthEndTs - $tsFrom) / $this->interval) + 200;
                 $depthLimit = round($depthLimit);
+                if ($depthLimit < 1) {
+                    $depthLimit = 1;
+                }
                 $tailPath = $ubillingConfig->getAlterParam('TAIL_PATH');
                 $command = $tailPath . ' -n ' . $depthLimit . ' ' . $source;
                 $resultRaw = shell_exec($command);
@@ -175,6 +183,7 @@ class OphanimGraph {
                 $handle = fopen($source, 'r');
                 while (!feof($handle)) {
                     $buffer = fgets($handle, 4096);
+                    $buffer = trim($buffer);
                     if (!empty($buffer)) {
                         $eachLine = explode($delimiter, $buffer);
                         if ($eachLine[0] >= $tsFrom and $eachLine[0] <= $tsTo) {

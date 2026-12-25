@@ -1,9 +1,8 @@
 <?php
 
-/*
- * Class to speed up loading of base configs
+/**
+ * Basic Ubilling configs abstraction class
  */
-
 class UbillingConfig {
 
     //stores system configs
@@ -37,8 +36,10 @@ class UbillingConfig {
 
     /**
      * getter some parameter from alterCfg
+     * 
+     * @param string $param name of parameter to get
      *
-     * @return parametr from alter.ini or FALSE if parameter not defined
+     * @return mixed parametr from alter.ini or FALSE if parameter not defined
      */
     public function getAlterParam($param = false) {
         return ($param and isset($this->alterCfg[$param])) ? $this->alterCfg[$param] : false;
@@ -108,4 +109,3 @@ class UbillingConfig {
 
 
 $ubillingConfig = new UbillingConfig();
-?>
