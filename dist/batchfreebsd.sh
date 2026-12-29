@@ -188,6 +188,10 @@ perl -e "s/newpassword/${MYSQL_PASSWD}/g" -pi config/mysql.ini
 cp -R ${PRESETS_PATH}autoofupdate.sh /bin/
 chmod a+x /bin/autoofupdate.sh
 
+#locking pmacct package to prevent updates to build without mysql support
+pkg lock -y pmacct
+pkg lock -l
+
 #checking installed packages
 missing_packages=""
 for pkg in $requiredpackages; do
