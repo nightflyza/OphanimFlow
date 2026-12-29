@@ -171,7 +171,7 @@ class OphanimMgr {
     /**
      * Apllies database patch by its name
      *
-     * @param type $patchName
+     * @param string $patchName
      * 
      * @return void
      */
@@ -491,7 +491,7 @@ class OphanimMgr {
     /**
      * Rebuilds pretag map and collector config
      *
-     * @return void/string 
+     * @return void|string 
      */
     public function rebuildConfigs() {
         $result = '';
