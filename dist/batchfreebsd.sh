@@ -39,7 +39,7 @@ php85-pdo php85-pdo_sqlite php85-phar php85-posix php85-session
 php85-simplexml php85-snmp php85-soap php85-sockets php85-sqlite3 
 php85-tokenizer php85-xml php85-xmlwriter 
 php85-zip php85-zlib php85-pecl-memcached php85-pecl-redis 
-git libpcap libcdada pmacct"
+git libcdada pmacct"
 
 #botstrapping pkg ng
 ASSUME_ALWAYS_YES=yes pkg bootstrap -y
@@ -86,10 +86,11 @@ pkg install -y php85-pecl-memcached
 pkg install -y php85-pecl-redis
 pkg install -y git
 pkg install -y gmake
-pkg install -y libpcap
+# libpcap breaks build on FreeBSD 15.2
+#pkg install -y libpcap
 pkg install -y libcdada
 
-#FreeBSD 14.4 build issues
+#FreeBSD 14.4 build issues hotfixes
 pkg install -y p5-Locale-gettext
 pkg install -y p5-Locale-libintl
 pkg install -y p5-Text-Unidecode

@@ -7,8 +7,10 @@ All notable changes to this project will be documented in this file.
 - graph: fixed empty or partial charts for historical explict periods when SPEED_LOAD is enabled
 - graph: fixed chart rendering notices on full data scan when SPEED_LOAD is disabled
 - sFlow collector implemented.
+- installer: FreeBSD 15.2 installation issues fixed.
 - installer: FreeBSD 15.1 tested and now works, thanks to Kurt Jaeger <pi@freebsd.org>
 - installer: FreeBSD 15.0 tested and works
+- installer: FreeBSD 14.5 tested and works
 - installer: FreeBSD 14.4 tested and works
 
 ## [0.0.6] - rev 132
