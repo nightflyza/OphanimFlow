@@ -12,7 +12,7 @@ $ su
 fetch https://raw.githubusercontent.com/nightflyza/OphanimFlow/main/dist/batchfreebsd.sh && sh batchfreebsd.sh
 ```
 
-# Debian 13.0 trixie batch setup
+# Debian 13 trixie batch setup
 ```
 $ su -
 wget https://raw.githubusercontent.com/nightflyza/OphanimFlow/main/dist/batchdebian.sh && sh batchdebian.sh
